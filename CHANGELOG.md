@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.14] - 2026-12-15
+
+### Fixed
+- Kitchen measures show their translated symbols (in French: c. à c.,
+  c. à s., tasse, oz liq.) instead of the English ones, in the display, the
+  table and the unit lists. Universal symbols (g, ml, °C...) are unchanged.
+
 ## [1.0.13] - 2026-12-09
 
 ### Changed

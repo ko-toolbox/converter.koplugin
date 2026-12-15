@@ -63,15 +63,16 @@ function Cooking.density(id)
     return Cooking.ingredient(id).g / CUP_US
 end
 
--- Units: kind "v" (volume, f = ml) or "m" (mass, f = g).
+-- Units: kind "v" (volume, f = ml) or "m" (mass, f = g). tr: the symbol is an
+-- abbreviated word (tsp, cup...), translated like a string.
 Cooking.UNITS = {
-    { id = "tsp",    name = "Teaspoon (5 ml)",    sym = "tsp",       kind = "v", f = 5 },
-    { id = "tbsp",   name = "Tablespoon (15 ml)", sym = "tbsp",      kind = "v", f = 15 },
-    { id = "tspus",  name = "Teaspoon (US)",      sym = "tsp US",    kind = "v", f = CUP_US / 48 },
-    { id = "tbspus", name = "Tablespoon (US)",    sym = "tbsp US",   kind = "v", f = CUP_US / 16 },
-    { id = "flozus", name = "Fluid ounce (US)",   sym = "fl oz US",  kind = "v", f = CUP_US / 8 },
-    { id = "cupus",  name = "Cup (US)",           sym = "cup US",    kind = "v", f = CUP_US },
-    { id = "cupm",   name = "Cup (metric)",       sym = "cup",       kind = "v", f = 250 },
+    { id = "tsp",    name = "Teaspoon (5 ml)",    sym = "tsp",       tr = true, kind = "v", f = 5 },
+    { id = "tbsp",   name = "Tablespoon (15 ml)", sym = "tbsp",      tr = true, kind = "v", f = 15 },
+    { id = "tspus",  name = "Teaspoon (US)",      sym = "tsp US",    tr = true, kind = "v", f = CUP_US / 48 },
+    { id = "tbspus", name = "Tablespoon (US)",    sym = "tbsp US",   tr = true, kind = "v", f = CUP_US / 16 },
+    { id = "flozus", name = "Fluid ounce (US)",   sym = "fl oz US",  tr = true, kind = "v", f = CUP_US / 8 },
+    { id = "cupus",  name = "Cup (US)",           sym = "cup US",    tr = true, kind = "v", f = CUP_US },
+    { id = "cupm",   name = "Cup (metric)",       sym = "cup",       tr = true, kind = "v", f = 250 },
     { id = "ml",     name = "Millilitre",         sym = "ml",        kind = "v", f = 1 },
     { id = "cl",     name = "Centilitre",         sym = "cl",        kind = "v", f = 10 },
     { id = "dl",     name = "Decilitre",          sym = "dl",        kind = "v", f = 100 },

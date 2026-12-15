@@ -1,5 +1,6 @@
 -- Translations of the converter's own strings, merged into the shared i18n
--- table by main.lua. Symbols (m, kg, °C...) are not translated.
+-- table by main.lua. Universal symbols (m, kg, °C...) are not translated; the
+-- kitchen ones that are abbreviated words (units with tr = true) are.
 local function t(fr, es, de) return { fr = fr, es = es, de = de } end
 
 return {
@@ -308,6 +309,16 @@ return {
     ["Singapore"] = t("Singapour", "Singapur", "Singapur"),
     ["Beijing"] = t("Pékin", "Pekín", "Peking"),
     ["Seoul"] = t("Séoul", "Seúl", "Seoul"),
+    -- Kitchen measure symbols (tr = true in cooking.lua / units.lua)
+    ["tsp"]      = t("c. à c.", "cdta", "TL"),
+    ["tbsp"]     = t("c. à s.", "cda", "EL"),
+    ["tsp US"]   = t("c. à c. US", "cdta EE. UU.", "TL (US)"),
+    ["tbsp US"]  = t("c. à s. US", "cda EE. UU.", "EL (US)"),
+    ["fl oz US"] = t("oz liq. US", "oz líq. EE. UU.", "fl oz (US)"),
+    ["fl oz UK"] = t("oz liq. UK", "oz líq. R. U.", "fl oz (UK)"),
+    ["cup US"]   = t("tasse US", "taza EE. UU.", "US-Tasse"),
+    ["cup"]      = t("tasse", "taza", "Tasse"),
+
     ["Tokyo"] = t("Tokyo", "Tokio", "Tokio"),
     ["Reykjavik"] = t("Reykjavik", "Reikiavik", "Reykjavík"),
     ["Réunion"] = t("La Réunion", "Reunión", "Réunion"),

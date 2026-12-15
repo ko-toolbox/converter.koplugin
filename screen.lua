@@ -348,9 +348,15 @@ function ConverterScreen:unitName(cat, u)
     return _(u.name)
 end
 
+-- A unit's symbol as shown: universal symbols (m, kg, °C) as they are, the
+-- kitchen ones that are abbreviated words (tr = true: tsp, cup...) translated.
+local function symText(u)
+    if not u.sym then return "" end
+    return u.tr and _(u.sym) or u.sym
+end
+
 function ConverterScreen:symOf(cat, id)
-    local u = self:unitOf(cat, id)
-    return u.sym or ""
+    return symText(self:unitOf(cat, id))
 end
 
 local function withSym(v, sym)
@@ -489,7 +495,7 @@ function ConverterScreen:compute()
     local table_sig = cat.kind == "cooking" and 3 or NumFmt.SIG_TABLE
     local cells = {}
     for _i, u in ipairs(cat.units) do
-        local label = (u.sym and u.sym ~= "") and u.sym or _(u.name)
+        local label = (u.sym and u.sym ~= "") and symText(u) or _(u.name)
         cells[#cells + 1] = { id = u.id, label = label, value = fmtValue(u.id, table_sig),
                               bold = u.id == s.to or u.id == s.from }
     end
@@ -734,7 +740,7 @@ function ConverterScreen:pickUnit(which)
     for _i, u in ipairs(cat.units) do
         local name = self:unitName(cat, u)
         if u.sym and u.sym ~= "" and cat.kind ~= "currency" and cat.kind ~= "bases" then
-            name = name .. " (" .. u.sym .. ")"
+            name = name .. " (" .. symText(u) .. ")"
         end
         if cat.kind == "clock" and u.id ~= "here" then
             name = name .. "  UTC" .. cat.TZ.formatOffset(cat.TZ.offset(cat.TZ.city(u.id), os.time()))
@@ -829,7 +835,7 @@ function ConverterScreen:describe(e, with_value)
     local function nm(id)
         local u = Catalog.findUnit(cat.units, id)
         if cat.kind == "clock" then return self:unitName(cat, u) end
-        return (u.sym and u.sym ~= "") and u.sym or _(u.name)
+        return (u.sym and u.sym ~= "") and symText(u) or _(u.name)
     end
     local label = _(Catalog.LABELS[e.cat])
     if not with_value then

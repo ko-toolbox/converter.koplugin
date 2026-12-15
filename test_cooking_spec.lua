@@ -57,3 +57,39 @@ describe("cooking", function()
         assert.equal("—", Cooking.formatGas(0 / 0))
     end)
 end)
+
+-- Kitchen symbols that are abbreviated words (tr = true) are shown
+-- translated: each needs its fr/es/de entry, or the French screen shows
+-- "cup US" next to "tasse US" (2026-12-15).
+describe("translated unit symbols", function()
+    local I18N = dofile(DIR .. "i18n_fr.lua")
+    local function check(units, where)
+        for _, x in ipairs(units) do
+            if x.tr then
+                local e = I18N[x.sym]
+                assert.is_table(e, where .. ": no translation for " .. x.sym)
+                for _, lang in ipairs({ "fr", "es", "de" }) do
+                    assert.is_string(e[lang], where .. ": " .. x.sym .. " has no " .. lang)
+                end
+            end
+        end
+    end
+
+    it("covers the kitchen units", function()
+        local Cooking = require("cooking")
+        local n = 0
+        for _, x in ipairs(Cooking.UNITS) do if x.tr then n = n + 1 end end
+        assert.are.equal(7, n)
+        check(Cooking.UNITS, "cooking")
+    end)
+
+    it("covers the volume units", function()
+        local Units = require("units")
+        local n = 0
+        for id, cat in pairs(Units.CATEGORIES) do
+            check(cat.units or {}, id)
+            for _, x in ipairs(cat.units or {}) do if x.tr then n = n + 1 end end
+        end
+        assert.are.equal(2, n)  -- fl oz US, fl oz UK
+    end)
+end)
